@@ -6,7 +6,7 @@ readme = "README.md"
 authors = [
     { name = "Jensi Pethani", email = "jensipethani123@gmail.com" }
 ]
-requires-python = ">=3.14"
+requires-python = ">=3.11"
 dependencies = [
     "chromadb>=1.5.9",
     "faiss-cpu>=1.16.0",
