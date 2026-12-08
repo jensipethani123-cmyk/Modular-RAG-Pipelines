@@ -9,3 +9,5 @@ chromadb
 langchain-groq
 python-dotenv
 streamlit
+pypdfium2
+rapidocr-onnxruntime
