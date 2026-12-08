@@ -8,7 +8,12 @@ from datetime import datetime
 from io import BytesIO, StringIO
 from groq import Groq
 from pypdf import PdfReader
-import pypdfium2 as pdfium
+
+try:
+    import pypdfium2 as pdfium
+except Exception:
+    pdfium = None
+
 from rapidocr_onnxruntime import RapidOCR
 import streamlit as st
 import streamlit.components.v1 as components
@@ -585,7 +590,7 @@ def parse_bytes_to_chunks(file_name: str, raw_bytes: bytes) -> tuple[list[dict],
         for page_idx, page in enumerate(reader.pages, start=1):
             page_text = re.sub(r"\s+", " ", (page.extract_text() or "")).strip()
 
-            if len(page_text) < 15:
+            if len(page_text) < 15 and pdfium is not None:
                 try:
                     if pdf_doc is None:
                         pdf_doc = pdfium.PdfDocument(raw_bytes)
